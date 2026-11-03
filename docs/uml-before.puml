@@ -1,0 +1,25 @@
+@startuml
+class InvoiceItem {
+  -name: String
+  -price: double
+  -qty: int
+  +getName(): String
+  +getPrice(): double
+  +getQty(): int
+}
+class Invoice {
+  {static} +DATABASE: List<String>
+  {static} +FILES: List<String>
+  -number: String
+  -customerEmail: String
+  -items: List<InvoiceItem>
+  +addItem(name, price, qty)
+  +getItems(): List<InvoiceItem>
+  +calculateTotal(): double
+  +printInvoice(): String
+  +saveToDatabase(type: String)
+  +sendEmail(): String
+  +sendwhatsapp(): String
+}
+Invoice "1" *-- "*" InvoiceItem
+@enduml

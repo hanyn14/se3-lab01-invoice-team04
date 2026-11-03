@@ -1,0 +1,32 @@
+@startuml
+class InvoiceItem
+class Invoice {
+  -number
+  -customerEmail
+  -items
+  +addItem()
+}
+class PriceCalculator { +calculateTotal(Invoice): double }
+class InvoiceFormatter { +format(Invoice, double): String }
+interface InvoiceStorage { +save(Invoice, double)\n+getRecords() }
+interface InvoiceSender { +send(Invoice, String): String }
+class DatabaseStorage
+class FileStorage
+class EmailSender
+class WhatsAppSender
+class InvoiceService {
+  +print() +save() +send() +total()
+}
+class Main
+Invoice "1" *-- "*" InvoiceItem
+DatabaseStorage ..|> InvoiceStorage
+FileStorage ..|> InvoiceStorage
+EmailSender ..|> InvoiceSender
+WhatsAppSender ..|> InvoiceSender
+InvoiceService --> PriceCalculator
+InvoiceService --> InvoiceFormatter
+InvoiceService --> InvoiceStorage
+InvoiceService --> InvoiceSender
+InvoiceService ..> Invoice
+Main ..> InvoiceService
+@enduml
