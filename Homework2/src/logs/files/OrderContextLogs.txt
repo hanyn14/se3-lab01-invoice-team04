@@ -1,0 +1,11 @@
+[22:10:22.226015200]:				constructor(): Order Context Created
+[22:10:49.352336600]:				getState(): Getting Order State
+[22:11:14.968082700]:				pay(): Paying Order[22:11:14.970083500]:				 :Succeed
+[22:11:17.959071600]:				getState(): Getting Order State
+[22:11:21.449288]:				getState(): Getting Order State
+[10:25:32.452691200]:				constructor(): Order Context Created
+[10:26:23.035630400]:				setPayment_strategy(): Setting Payment Strategy
+[10:26:23.036633300]:				constructor(): Order Context Created
+[10:26:43.203706600]:				setPayment_strategy(): Setting Payment Strategy
+[10:26:46.995722700]:				ship(): Shipping Order[10:26:46.999711500]:				 :Failed
+[10:34:47.403979]:				constructor(): Order Context Created
